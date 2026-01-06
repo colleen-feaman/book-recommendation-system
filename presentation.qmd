@@ -1,0 +1,182 @@
+---
+title: "Book Recommendation System"
+subtitle: "INFO 523 - Fall 2025 - Final Project"
+author: "Colleen Feaman"
+title-slide-attributes:
+  data-background-image: images/watercolour_sys02_img34_teacup-ocean.jpg
+  data-background-size: stretch
+  data-background-opacity: "0.7"
+  data-slide-number: none
+format:
+  revealjs:
+    theme:  ['data/customtheming.scss']
+  
+editor: visual
+jupyter: python3
+execute:
+  echo: false
+---
+
+```{python}
+#| label: load-packages
+#| include: false
+
+# Load packages here
+import pandas as pd
+import seaborn as sns
+
+```
+
+```{python}
+#| label: setup
+#| include: false
+#| 
+# Set up plot theme and figure resolution
+sns.set_theme(style="whitegrid")
+sns.set_context("notebook", font_scale=1.1)
+
+import matplotlib.pyplot as plt
+plt.rcParams['figure.dpi'] = 300
+plt.rcParams['savefig.dpi'] = 300
+plt.rcParams['figure.figsize'] = (6, 6 * 0.618)
+```
+
+```{python}
+#| label: load-data
+#| include: false
+# Load data in Python
+books = pd.read_csv("data/user_data/Books.csv", low_memory=False)
+ratings = pd.read_csv("data/user_data/Ratings.csv")
+```
+
+## Project Overview
+
+Build a hybrid book recommendation system that combines:
+
+-   Content-Based Filtering (TF_IDF): book metadata
+
+-   Collaborative Filtering (item-based KNN): user rating patterns
+
+= Hybrid score
+
+# Data Sources
+
+## Books.csv
+
+ISBN
+
+Book-Title
+
+Book-Author
+
+Year-Of-Publication
+
+Publisher
+
+Image-URL-S
+
+Image-URL-M
+
+Image-URL-L
+
+## Ratings.csv
+
+-   User-ID
+
+-   ISBN
+
+-   Book-Rating
+
+# Approach and Mining Methods
+
+## Data Cleaning
+
+-   Standardized column names for both datasets
+
+-   Normalized text fields for TF-IDF tokenization
+
+    -   "harry potter" vs. "Harry Potter".
+
+-   Removed in Ratings.csv
+
+    -   Ratings set at 0
+
+## Data Cleaning cont.
+
+-   Removed in Books.csv:
+
+    -   Invalid publication years
+
+    -   Rows with missing values for Book_Author and Publisher
+
+    -   Books published by Scholastic or Random House Books for Young Readers
+
+    -   Known foreign-language publishers
+
+## EDA
+
+-   Removed outliers in Year_Of_Publication
+
+-   Outliers in ratings per user and ratings per book
+
+-   Removed ISBNs with no metadata
+
+-   Merged Books.csv and Ratings.csv by User_ID
+
+-   Filtered out books \< 5 ratings and users \< 5 ratings
+
+## Modeling Decisions
+
+Content-based filtering:
+
+-   TF-IDF matrix
+
+-   Indexed book catalog
+
+-   Combined Book_Title, Book_Author, and Publisher
+
+Collaborative filtering:
+
+-   User-item rating matrix
+
+-   Surprise's item-item cosine similarity
+
+## Modeling Decisions cont.
+
+Hybrid:
+
+-   Similarity score from both the CBF and CF
+
+$$
+\text{HybridSim}(i, j)
+= \alpha \cdot \text{ContentSim}(i, j)
++ 1 - \alpha) \cdot \text{CFSim}(i, j)
+$$
+
+## Evaluation
+
+![](images/good example 2.png)
+
+## Evaluation cont.
+
+![](images/good example.png)
+
+## Evaluation cont.
+
+![](images/good example 4.png)
+
+## Evaluation cont.
+
+![](images/different book title.png)
+
+## Limitations & Future Work
+
+-   Different ISBN's, same book
+
+-   Hardcover vs. paperback version
+
+-   Add book genres and sub-genres
+
+-   User-level demographic patterns
+
+-   Book descriptions
