@@ -1,0 +1,8 @@
+---
+title: "About"
+format: html
+editor: visual
+jupyter: python3
+---
+
+This project was developed by Colleen Feaman For [INFO 523 - Data Mining and Discovery](https://datamineaz.org/) at the University of Arizona, taught by John Chen.
